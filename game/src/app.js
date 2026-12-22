@@ -240,7 +240,9 @@
     var won = revealed && entry.winner === side;
     var spent = won ? entry.size : 0;
     return '<div class="bot-panel bot-' + side.toLowerCase() + (won ? ' is-winner' : '') + '">' +
-      '<div class="bot-head"><span class="seat-chip">' + (isA ? '● Seat A · amber' : '● Seat B · teal') + '</span>' +
+      '<div class="bot-head"><span class="seat-chip">● Seat ' + (isA ? entry.seatA : entry.seatB) +
+      (isA ? ' · amber' : ' · teal') +
+      ((isA ? entry.seatA : entry.seatB) === 0 ? ' · tie priority' : '') + '</span>' +
       '<div class="bot-name">' + esc(bot.name || bot.id) + '</div>' +
       '<p class="bot-tag">' + esc(bot.tagline || '') + '</p></div>' +
       '<div class="avatar-wrap">' + avatarSVG(bot, won ? 'win' : 'idle') +
